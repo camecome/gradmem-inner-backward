@@ -1,0 +1,192 @@
+{
+  "gpu": "NVIDIA GeForce GTX 1080 Ti",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "transformers": "4.51.3",
+  "triton": "3.2.0",
+  "numpy": "1.26.4",
+  "dtype": "torch.float32",
+  "tf32": false,
+  "batch_sizes": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "context_lengths": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "memory_tokens": 8,
+  "separate": false,
+  "compile_backend": "cudagraphs",
+  "check_only": false,
+  "fresh_forward": true,
+  "compile_scope": "gelu_new + c_proj",
+  "configs": [
+    {
+      "BLOCK_M": 16,
+      "BLOCK_N": 64,
+      "BLOCK_K": 16,
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 16,
+      "BLOCK_N": 64,
+      "BLOCK_K": 32,
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 32,
+      "BLOCK_N": 32,
+      "BLOCK_K": 16,
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 32,
+      "BLOCK_N": 32,
+      "BLOCK_K": 32,
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 32,
+      "BLOCK_N": 64,
+      "BLOCK_K": 16,
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 32,
+      "BLOCK_N": 64,
+      "BLOCK_K": 32,
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 32,
+      "BLOCK_N": 64,
+      "BLOCK_K": 16,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 32,
+      "BLOCK_N": 64,
+      "BLOCK_K": 32,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 32,
+      "BLOCK_N": 128,
+      "BLOCK_K": 16,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 32,
+      "BLOCK_N": 128,
+      "BLOCK_K": 32,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 64,
+      "BLOCK_N": 32,
+      "BLOCK_K": 16,
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 64,
+      "BLOCK_N": 32,
+      "BLOCK_K": 32,
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 64,
+      "BLOCK_N": 64,
+      "BLOCK_K": 16,
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 64,
+      "BLOCK_N": 64,
+      "BLOCK_K": 32,
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 64,
+      "BLOCK_N": 64,
+      "BLOCK_K": 16,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 64,
+      "BLOCK_N": 64,
+      "BLOCK_K": 32,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 64,
+      "BLOCK_N": 128,
+      "BLOCK_K": 16,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 64,
+      "BLOCK_N": 128,
+      "BLOCK_K": 32,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 128,
+      "BLOCK_N": 64,
+      "BLOCK_K": 16,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 128,
+      "BLOCK_N": 64,
+      "BLOCK_K": 32,
+      "num_warps": 4,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 128,
+      "BLOCK_N": 128,
+      "BLOCK_K": 16,
+      "num_warps": 8,
+      "num_stages": 3
+    },
+    {
+      "BLOCK_M": 128,
+      "BLOCK_N": 128,
+      "BLOCK_K": 32,
+      "num_warps": 8,
+      "num_stages": 3
+    }
+  ],
+  "width": 768,
+  "hidden": 3072,
+  "warmup": 100,
+  "repeats": 1000,
+  "seed": 143,
+  "atol": 1e-05,
+  "rtol": 0.0001,
+  "peak_allocated_bytes": 473829376
+}

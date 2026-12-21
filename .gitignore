@@ -1,3 +1,6 @@
 /old_code/
+/external/
+/runs/
 __pycache__/
 .venv/
+.DS_Store
