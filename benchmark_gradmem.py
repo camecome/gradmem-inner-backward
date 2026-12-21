@@ -123,13 +123,15 @@ def check_case(model, inputs, variants):
     return checks
 
 
-def benchmark_case(model, inputs, variants, warmup, repeats):
+def benchmark_case(model, inputs, variants, warmup, repeats, *, sync_before_grad: bool = False):
     blocks = model.model.transformer.h
     orders = balanced_orders(tuple(variants))
     inner_start = torch.cuda.Event(enable_timing=True)
     inner_end = torch.cuda.Event(enable_timing=True)
 
     def timed_grad(*args, **kwargs):
+        if sync_before_grad:
+            torch.cuda.synchronize()
         inner_start.record()
         result = grad(*args, **kwargs)
         inner_end.record()
@@ -186,6 +188,10 @@ def main():
     parser.add_argument("--contexts", nargs="+", type=int, default=CONTEXT_LENGTHS)
     parser.add_argument("--warmup", type=int, default=WARMUP)
     parser.add_argument("--repeats", type=int, default=REPEATS)
+    parser.add_argument(
+        "--sync-before-grad", action="store_true",
+        help="Wait for WRITE forward to finish before timing inner backward, as in the profiling notebook.",
+    )
     parser.add_argument("--check-only", action="store_true")
     args = parser.parse_args()
     if args.output is None:
@@ -210,6 +216,7 @@ def main():
         gpu=torch.cuda.get_device_name(), torch=torch.__version__, cuda=torch.version.cuda,
         transformers=transformers.__version__, triton=triton.__version__, numpy=np.__version__,
         dtype=str(model.mem.dtype), tf32=torch.backends.cuda.matmul.allow_tf32,
+        sync_before_grad=args.sync_before_grad,
         seed=SEED, gpt2=args.gpt2.name, metatrained=False, memory_tokens=MEMORY_TOKENS,
         K=model.K, lr=INNER_LR, attention=model.attn_implementation, query_length=QUERY_LENGTH,
         batches=args.batches, contexts=args.contexts, warmup=args.warmup, repeats=args.repeats,
@@ -240,7 +247,9 @@ def main():
         if args.check_only:
             continue
 
-        samples = benchmark_case(model, inputs, variants, args.warmup, args.repeats)
+        samples = benchmark_case(
+            model, inputs, variants, args.warmup, args.repeats, sync_before_grad=args.sync_before_grad
+        )
         summary = summarize(samples, variants)
         summaries.append(dict(**shape, peak_bytes=peak, **summary))
         rows = [dict(**shape, **row) for row in samples]

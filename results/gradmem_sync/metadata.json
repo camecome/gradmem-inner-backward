@@ -1,0 +1,39 @@
+{
+  "gpu": "NVIDIA GeForce GTX 1080 Ti",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "transformers": "4.51.3",
+  "triton": "3.2.0",
+  "numpy": "1.26.4",
+  "dtype": "torch.float32",
+  "tf32": false,
+  "sync_before_grad": true,
+  "seed": 143,
+  "gpt2": "gpt2",
+  "metatrained": false,
+  "memory_tokens": 8,
+  "K": 1,
+  "lr": 0.4,
+  "attention": "eager",
+  "query_length": 1,
+  "batches": [
+    2
+  ],
+  "contexts": [
+    128
+  ],
+  "warmup": 100,
+  "repeats": 1000,
+  "check_only": false,
+  "layers": 12,
+  "relative_l2_limit": 0.0001,
+  "atol": 1e-05,
+  "rtol": 0.0001,
+  "compile_backend": null,
+  "variants": [
+    "pytorch",
+    "builtin_gelu",
+    "cublas_triton"
+  ],
+  "compile_scope": null
+}

@@ -1,0 +1,20 @@
+{
+  "gpu": "NVIDIA GeForce GTX 1080 Ti",
+  "python": "3.11.18",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "transformers": "4.51.3",
+  "precision": "torch.float32",
+  "tf32": false,
+  "attention": "eager",
+  "activation": "gelu_new",
+  "seed": 143,
+  "batch_size": 2,
+  "context_length": 128,
+  "memory_tokens": 8,
+  "inner_steps": 1,
+  "inner_lr": 0.4,
+  "warmup": 100,
+  "repeats": 1000,
+  "profile_repeats": 3
+}

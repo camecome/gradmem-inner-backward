@@ -1,0 +1,57 @@
+{
+  "backward_count": 3,
+  "gpu_kernel_ms_per_backward": 21.194842666666624,
+  "mlp_c_proj_plus_gelu_percent": 28.38371309448165,
+  "categories": [
+    {
+      "category": "attention",
+      "gpu_ms_per_backward": 5.540337999999847,
+      "percent_of_kernel_time": 26.140028907660646
+    },
+    {
+      "category": "write_head",
+      "gpu_ms_per_backward": 4.764459333333343,
+      "percent_of_kernel_time": 22.4793333371918
+    },
+    {
+      "category": "mlp.gelu",
+      "gpu_ms_per_backward": 3.2293333333334497,
+      "percent_of_kernel_time": 15.236410970921053
+    },
+    {
+      "category": "mlp.c_fc",
+      "gpu_ms_per_backward": 2.918673333333349,
+      "percent_of_kernel_time": 13.770677042691997
+    },
+    {
+      "category": "mlp.c_proj",
+      "gpu_ms_per_backward": 2.7865499999999885,
+      "percent_of_kernel_time": 13.147302123560596
+    },
+    {
+      "category": "other",
+      "gpu_ms_per_backward": 0.8695806666666661,
+      "percent_of_kernel_time": 4.102793685910515
+    },
+    {
+      "category": "loss",
+      "gpu_ms_per_backward": 0.7394846666666853,
+      "percent_of_kernel_time": 3.48898398679638
+    },
+    {
+      "category": "layer_norm",
+      "gpu_ms_per_backward": 0.32133433333330325,
+      "percent_of_kernel_time": 1.5160968089594242
+    },
+    {
+      "category": "memory_projection",
+      "gpu_ms_per_backward": 0.025088999999992666,
+      "percent_of_kernel_time": 0.11837313630759065
+    },
+    {
+      "category": "mlp.other",
+      "gpu_ms_per_backward": 0.0,
+      "percent_of_kernel_time": 0.0
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+category,operator,shapes,gpu_us,cpu_us,calls
+write_head,aten::bmm,"[[2, 129, 50257], [2, 50257, 768]]",14293.378000000026,215.711000000083,3
+mlp.c_fc,aten::mm,"[[272, 3072], [3072, 768]]",8756.020000000048,1411.4109999995271,36
+mlp.c_proj,aten::mm,"[[272, 768], [768, 3072]]",8359.649999999965,1155.5400000000227,36
+attention,aten::mm,"[[272, 2304], [2304, 768]]",6945.258000000002,1297.8050000000803,36
+mlp.gelu,aten::mul,"[[2, 136, 3072], [2, 136, 3072]]",3078.730000000214,5228.2400000003545,108
+mlp.gelu,aten::mul,"[[2, 136, 3072], []]",2754.948000000353,5967.731000000291,144
+attention,aten::mm,"[[272, 768], [768, 768]]",2454.2330000001093,1297.5689999997994,36
+mlp.gelu,aten::add_,"[[2, 136, 3072], [2, 136, 3072], []]",2102.256999999998,1194.1339999998017,72
+attention,aten::bmm,"[[24, 136, 136], [24, 136, 64]]",2080.7869999999675,2084.1070000005566,72
+loss,aten::_log_softmax_backward_data,"[[256, 50257], [256, 50257], [], []]",1821.3830000000016,85.04799999995157,3
+mlp.gelu,aten::tanh_backward,"[[2, 136, 3072], [2, 136, 3072]]",1054.7609999998094,943.7960000002349,36
+attention,aten::bmm,"[[24, 136, 64], [24, 64, 136]]",951.554999999862,933.3879999996861,36
+other,aten::copy_,"[[2, 129, 50257], [2, 129, 50257], []]",882.3049999999639,32.60400000006484,3
+other,aten::copy_,"[[2, 128, 50257], [2, 128, 50257], []]",861.3770000000222,83.03600000002189,3
+other,aten::fill_,"[[2, 129, 50257], []]",783.8700000000099,68.67100000004575,6
+attention,aten::bmm,"[[24, 64, 136], [24, 136, 136]]",774.3930000000692,1266.4649999998219,36
+attention,aten::cat,"[[], []]",732.8929999998945,1304.0970000000962,36
+mlp.gelu,aten::pow,"[[2, 136, 3072], []]",697.3039999999746,1127.8129999997473,36
+attention,aten::_softmax_backward_data,"[[2, 12, 136, 136], [2, 12, 136, 136], [], []]",569.6509999998816,1252.3379999999452,36
+layer_norm,aten::native_layer_norm_backward,"[[2, 136, 768], [2, 136, 768], [], [2, 136, 1], [2, 136, 1], [768], [768], []]",555.7650000000576,1575.5400000000955,75
+attention,aten::where,"[[1, 1, 136, 136], [2, 12, 136, 136], []]",500.2410000000673,1856.274000000194,72
+attention,aten::div,"[[2, 12, 136, 136], []]",464.0169999998616,1028.5360000000364,36
+attention,aten::mul,"[[2, 12, 136, 136], [2, 12, 136, 136]]",446.51799999998184,715.4909999999654,36
+attention,aten::copy_,"[[2, 136, 12, 64], [2, 136, 12, 64], []]",443.312000000049,1631.7319999998435,72
+layer_norm,aten::add_,"[[2, 136, 768], [2, 136, 768], []]",408.23799999985204,1237.885000000213,72
+loss,aten::fill_,"[[256, 50257], []]",388.7510000000766,50.520999999993364,3
+attention,aten::copy_,"[[2, 12, 136, 64], [2, 12, 136, 64], []]",199.01699999987613,725.6699999999546,36
+memory_projection,aten::mm,"[[16, 768], [768, 768]]",68.29099999996834,85.01999999998952,3
+attention,aten::fill_,"[[], []]",59.13899999992282,526.81799999965,36
+other,aten::mul,"[[2, 128], [2, 128]]",22.208999999958905,88.68999999998778,3
+other,aten::copy_,"[[2, 129, 768], [2, 129, 768], []]",20.92799999997078,85.64300000004005,6
+other,aten::div,"[[2], [2]]",10.239999999990687,116.43800000008196,3
+other,aten::fill_,"[[2, 136, 768], []]",9.954999999987194,57.689999999900465,6
+other,aten::copy_,"[[2, 136, 768], [2, 136, 768], []]",9.345000000015716,28.34499999997206,3
+loss,aten::nll_loss_backward,"[[256], [256, 50257], [256], [], [], [], []]",8.319999999977881,81.95700000002398,3
+memory_projection,aten::copy_,"[[2, 8, 768], [2, 8, 768], []]",6.9760000000096625,54.41399999996065,3
+other,aten::fill_,"[[2, 129, 768], []]",5.441000000049826,38.479999999995925,3
+other,aten::fill_,"[[], []]",3.0720000000292202,40.45600000000559,3
+other,inner_backward,[],0.0,169667.29699999996,3
+other,aten::ones_like,"[[], [], [], [], [], []]",0.0,22.04999999998836,3
+other,aten::empty_like,"[[], [], [], [], [], []]",0.0,88.86699999996927,3
+other,aten::empty_strided,"[[], [], [], [], [], []]",0.0,61.13500000005297,3
+other,cudaLaunchKernel,[],0.0,587.1659999999829,30
+other,autograd::engine::evaluate_function: SumBackward0,[],0.0,119.28500000001804,3
+other,SumBackward0,[[]],0.0,50.538999999989755,3
+other,aten::expand,"[[], [], []]",0.0,84.11000000005879,3
+other,aten::as_strided,"[[], [], [], []]",0.0,12.642999999952735,3
+other,autograd::engine::evaluate_function: DivBackward0,[],0.0,49.79699999997683,3
+other,DivBackward0,[[2]],0.0,25.737999999939348,3
+other,autograd::engine::evaluate_function: SumBackward1,[],0.0,43.16499999994994,3
+other,SumBackward1,[[2]],0.0,26.437999999936437,3
+other,aten::unsqueeze,"[[2], []]",0.0,83.91900000009628,3
+other,aten::as_strided,"[[2], [], [], []]",0.0,7.791999999943073,3
+other,aten::expand,"[[2, 1], [], []]",0.0,19.22400000007474,3
+other,aten::as_strided,"[[2, 1], [], [], []]",0.0,10.805999999967753,3
+other,autograd::engine::evaluate_function: MulBackward0,[],0.0,56.76400000001013,3
+other,MulBackward0,"[[2, 128]]",0.0,18.534000000014203,3
+other,autograd::engine::evaluate_function: ViewBackward0,[],0.0,52.3880000001227,6
+other,ViewBackward0,"[[2, 128]]",0.0,16.790999999968335,3
+other,aten::reshape,"[[2, 128], []]",0.0,32.844000000084634,3
+other,aten::view,"[[2, 128], []]",0.0,15.85499999995227,3
+loss,autograd::engine::evaluate_function: NllLossBackward0,[],0.0,114.117999999944,3
+loss,NllLossBackward0,[[256]],0.0,29.706000000005588,3
+loss,aten::zero_,"[[256, 50257]]",0.0,18.511000000013155,3
+loss,cudaLaunchKernel,[],0.0,153.32199999998556,9
+loss,autograd::engine::evaluate_function: LogSoftmaxBackward0,[],0.0,40.16899999999441,3
+loss,LogSoftmaxBackward0,"[[256, 50257]]",0.0,33.21500000004016,3
+other,autograd::engine::evaluate_function: UnsafeViewBackward0,[],0.0,29.531999999977415,3
+other,UnsafeViewBackward0,"[[256, 50257]]",0.0,15.497000000017579,3
+other,aten::reshape,"[[256, 50257], []]",0.0,23.208000000042375,3
+other,aten::view,"[[256, 50257], []]",0.0,14.994999999951688,3
+other,autograd::engine::evaluate_function: CloneBackward0,[],0.0,18.87300000002142,3
+other,CloneBackward0,"[[2, 128, 50257]]",0.0,3.511999999973341,3
+other,autograd::engine::evaluate_function: SliceBackward0,[],0.0,222.83600000006845,15
+other,SliceBackward0,"[[2, 128, 50257]]",0.0,33.64500000003318,3
+other,aten::slice_backward,"[[2, 128, 50257], [], [], [], [], []]",0.0,60.664999999979045,3
+other,aten::zeros,"[[], [], [], [], []]",0.0,121.69599999993807,15
+other,aten::empty,"[[], [], [], [], [], []]",0.0,182.45500000008906,15
+other,aten::zero_,"[[2, 129, 50257]]",0.0,98.63099999989208,6
+other,aten::slice,"[[2, 129, 50257], [], [], [], []]",0.0,32.77000000001863,6
+other,aten::as_strided,"[[2, 129, 50257], [], [], []]",0.0,13.787999999985914,6
+other,SliceBackward0,"[[2, 129, 50257]]",0.0,87.23900000001595,3
+other,aten::slice_backward,"[[2, 129, 50257], [], [], [], [], []]",0.0,44.38199999992503,3
+other,cudaMemcpyAsync,[],0.0,253.1579999999376,9
+write_head,autograd::engine::evaluate_function: UnsafeViewBackward0,[],0.0,2259.8070000000735,3
+write_head,UnsafeViewBackward0,"[[2, 129, 50257]]",0.0,12.989999999990687,3
+write_head,aten::reshape,"[[2, 129, 50257], []]",0.0,7.758999999976368,3
+write_head,aten::view,"[[2, 129, 50257], []]",0.0,15.356000000014319,3
+write_head,autograd::engine::evaluate_function: BmmBackward0,[],0.0,48.0559999999532,3
+write_head,BmmBackward0,"[[2, 129, 50257]]",0.0,55.98999999996158,3
+write_head,aten::transpose,"[[2, 768, 50257], [], []]",0.0,43.86800000000221,3
+write_head,aten::as_strided,"[[2, 768, 50257], [], [], []]",0.0,7.964999999981956,3
+write_head,cudaLaunchKernel,[],0.0,63.172999999980675,3
+write_head,autograd::engine::evaluate_function: ReshapeAliasBackward0,[],0.0,29.205000000001746,3
+write_head,ReshapeAliasBackward0,"[[2, 129, 768]]",0.0,15.246000000013737,3
+write_head,aten::reshape,"[[2, 129, 768], []]",0.0,20.971999999994296,3
+write_head,aten::view,"[[2, 129, 768], []]",0.0,15.768999999985681,3
+write_head,autograd::engine::evaluate_function: ExpandBackward0,[],0.0,19.128999999942607,3
+write_head,ExpandBackward0,"[[2, 129, 768]]",0.0,23.411999999982072,3
+other,SliceBackward0,"[[2, 129, 768]]",0.0,26.466999999945983,6
+other,aten::slice_backward,"[[2, 129, 768], [], [], [], [], []]",0.0,98.54600000007486,6
+other,aten::zero_,"[[2, 129, 768]]",0.0,15.019000000014785,3
+other,aten::slice,"[[2, 129, 768], [], [], [], []]",0.0,15.506999999997788,3
+other,aten::as_strided,"[[2, 129, 768], [], [], []]",0.0,5.980999999999767,3
+other,aten::zero_,"[[2, 136, 768]]",0.0,27.234000000113156,6
+other,aten::slice,"[[2, 136, 768], [], [], [], []]",0.0,138.06200000003446,12
+other,aten::as_strided,"[[2, 136, 768], [], [], []]",0.0,32.983999999953085,12
+other,SliceBackward0,"[[2, 136, 768]]",0.0,16.219999999986612,3
+other,aten::slice_backward,"[[2, 136, 768], [], [], [], [], []]",0.0,45.20299999996496,3
+other,ViewBackward0,"[[2, 136, 768]]",0.0,12.147999999957392,3
+other,aten::reshape,"[[2, 136, 768], []]",0.0,7.170000000012806,3
+other,aten::view,"[[2, 136, 768], []]",0.0,14.709999999991851,3
+layer_norm,autograd::engine::evaluate_function: NativeLayerNormBackward0,[],0.0,3757.5570000003936,75
+layer_norm,NativeLayerNormBackward0,"[[2, 136, 768]]",0.0,1091.6649999999645,75
+layer_norm,aten::empty,"[[], [], [], [], [], []]",0.0,967.6439999998693,75
+layer_norm,cudaLaunchKernel,[],0.0,2422.2589999997,147
+mlp.other,autograd::engine::evaluate_function: AddBackward0,[],0.0,413.7059999999474,36
+mlp.other,AddBackward0,"[[2, 136, 768]]",0.0,98.84700000003795,36
+mlp.c_proj,autograd::engine::evaluate_function: ViewBackward0,[],0.0,679.5580000001501,72
+mlp.c_proj,ViewBackward0,"[[2, 136, 768]]",0.0,173.83099999997648,36
+mlp.c_proj,aten::reshape,"[[2, 136, 768], []]",0.0,253.7759999998525,36
+mlp.c_proj,aten::view,"[[2, 136, 768], []]",0.0,218.95100000014645,36
+mlp.c_proj,autograd::engine::evaluate_function: AddmmBackward0,[],0.0,400.5350000001199,36
+mlp.c_proj,AddmmBackward0,"[[272, 768]]",0.0,667.7130000001926,36
+mlp.c_proj,aten::t,"[[3072, 768]]",0.0,183.39999999979045,36
+mlp.c_proj,aten::transpose,"[[3072, 768], [], []]",0.0,140.2299999998504,36
+mlp.c_proj,aten::as_strided,"[[3072, 768], [], [], []]",0.0,77.20700000015495,36
+mlp.c_proj,cudaLaunchKernel,[],0.0,640.1370000000315,36
+mlp.c_proj,ViewBackward0,"[[272, 3072]]",0.0,184.87599999987287,36
+mlp.c_proj,aten::reshape,"[[272, 3072], []]",0.0,83.836000000083,36
+mlp.c_proj,aten::view,"[[272, 3072], []]",0.0,177.23499999995693,36
+mlp.gelu,autograd::engine::evaluate_function: MulBackward0,[],0.0,11356.288999999902,144
+mlp.gelu,MulBackward0,"[[2, 136, 3072]]",0.0,1035.246999999712,144
+mlp.gelu,cudaLaunchKernel,[],0.0,5636.411999999851,396
+mlp.gelu,autograd::engine::evaluate_function: AddBackward0,[],0.0,938.9060000004101,72
+mlp.gelu,AddBackward0,"[[2, 136, 3072]]",0.0,100.60199999967881,72
+mlp.gelu,autograd::engine::evaluate_function: TanhBackward0,[],0.0,498.3910000001197,36
+mlp.gelu,TanhBackward0,"[[2, 136, 3072]]",0.0,372.99799999983225,36
+mlp.gelu,autograd::engine::evaluate_function: PowBackward0,[],0.0,1042.479000000094,36
+mlp.gelu,PowBackward0,"[[2, 136, 3072]]",0.0,646.8890000000101,36
+mlp.gelu,aten::result_type,"[[2, 136, 3072], []]",0.0,29.645999999978812,36
+mlp.gelu,aten::to,"[[2, 136, 3072], [], [], [], []]",0.0,18.431000000113272,36
+mlp.c_fc,autograd::engine::evaluate_function: ViewBackward0,[],0.0,692.732999999891,72
+mlp.c_fc,ViewBackward0,"[[2, 136, 3072]]",0.0,266.8259999999282,36
+mlp.c_fc,aten::reshape,"[[2, 136, 3072], []]",0.0,109.30300000007264,36
+mlp.c_fc,aten::view,"[[2, 136, 3072], []]",0.0,275.16299999991315,36
+mlp.c_fc,autograd::engine::evaluate_function: AddmmBackward0,[],0.0,523.7469999998575,36
+mlp.c_fc,AddmmBackward0,"[[272, 3072]]",0.0,406.38700000020617,36
+mlp.c_fc,aten::t,"[[768, 3072]]",0.0,219.67799999979616,36
+mlp.c_fc,aten::transpose,"[[768, 3072], [], []]",0.0,267.079000000027,36
+mlp.c_fc,aten::as_strided,"[[768, 3072], [], [], []]",0.0,100.57200000001467,36
+mlp.c_fc,cudaMemsetAsync,[],0.0,511.0690000002651,36
+mlp.c_fc,cudaLaunchKernel,[],0.0,617.8160000002099,36
+mlp.c_fc,ViewBackward0,"[[272, 768]]",0.0,231.26499999992666,36
+mlp.c_fc,aten::reshape,"[[272, 768], []]",0.0,210.78900000010617,36
+mlp.c_fc,aten::view,"[[272, 768], []]",0.0,163.77300000003015,36
+attention,autograd::engine::evaluate_function: AddBackward0,[],0.0,421.99699999995937,36
+attention,AddBackward0,"[[2, 136, 768]]",0.0,75.71400000005087,36
+attention,autograd::engine::evaluate_function: ViewBackward0,[],0.0,3449.6589999997814,288
+attention,ViewBackward0,"[[2, 136, 768]]",0.0,309.5730000001204,36
+attention,aten::reshape,"[[2, 136, 768], []]",0.0,230.5899999999965,72
+attention,aten::view,"[[2, 136, 768], []]",0.0,344.6380000000063,72
+attention,autograd::engine::evaluate_function: AddmmBackward0,[],0.0,907.4940000001661,72
+attention,AddmmBackward0,"[[272, 768]]",0.0,445.4809999998688,36
+attention,aten::t,"[[768, 768]]",0.0,162.14500000006228,36
+attention,aten::transpose,"[[768, 768], [], []]",0.0,225.53499999991618,36
+attention,aten::as_strided,"[[768, 768], [], [], []]",0.0,155.7010000000446,36
+attention,cudaMemsetAsync,[],0.0,881.6030000000901,72
+attention,cudaLaunchKernel,[],0.0,10372.755000000005,540
+attention,ViewBackward0,"[[272, 768]]",0.0,408.6430000002001,72
+attention,aten::reshape,"[[272, 768], []]",0.0,231.68899999989662,72
+attention,aten::view,"[[272, 768], []]",0.0,519.5560000001278,72
+attention,autograd::engine::evaluate_function: UnsafeViewBackward0,[],0.0,2252.569000000236,216
+attention,UnsafeViewBackward0,"[[2, 136, 768]]",0.0,172.64899999994668,36
+attention,autograd::engine::evaluate_function: CloneBackward0,[],0.0,1082.4249999995081,144
+attention,CloneBackward0,"[[2, 136, 12, 64]]",0.0,27.445000000167056,36
+attention,autograd::engine::evaluate_function: TransposeBackward0,[],0.0,5422.626000000484,180
+attention,TransposeBackward0,"[[2, 136, 12, 64]]",0.0,103.72100000013597,36
+attention,aten::transpose,"[[2, 136, 12, 64], [], []]",0.0,309.99200000010023,36
+attention,aten::as_strided,"[[2, 136, 12, 64], [], [], []]",0.0,90.65399999982037,36
+attention,UnsafeViewBackward0,"[[2, 12, 136, 64]]",0.0,150.23400000018592,36
+attention,aten::reshape,"[[2, 12, 136, 64], []]",0.0,476.8299999999872,36
+attention,aten::clone,"[[2, 12, 136, 64], []]",0.0,285.356000000349,36
+attention,aten::empty_like,"[[2, 12, 136, 64], [], [], [], [], []]",0.0,304.5919999998441,36
+attention,aten::empty,"[[], [], [], [], [], []]",0.0,2349.5899999997055,180
+attention,aten::_unsafe_view,"[[2, 12, 136, 64], []]",0.0,152.62599999990198,36
+attention,autograd::engine::evaluate_function: BmmBackward0,[],0.0,1477.6189999998314,72
+attention,BmmBackward0,"[[24, 136, 64]]",0.0,660.3030000002473,36
+attention,aten::transpose,"[[24, 136, 136], [], []]",0.0,309.1980000000185,36
+attention,aten::as_strided,"[[24, 136, 136], [], [], []]",0.0,73.02500000000873,36
+attention,aten::transpose,"[[24, 136, 64], [], []]",0.0,634.1649999999936,72
+attention,aten::as_strided,"[[24, 136, 64], [], [], []]",0.0,160.08599999989383,72
+attention,UnsafeViewBackward0,"[[24, 136, 64]]",0.0,483.99699999987206,72
+attention,aten::reshape,"[[24, 136, 64], []]",0.0,186.4709999999468,72
+attention,aten::view,"[[24, 136, 64], []]",0.0,331.92100000010396,72
+attention,CloneBackward0,"[[2, 12, 136, 64]]",0.0,65.11399999998685,72
+attention,autograd::engine::evaluate_function: ExpandBackward0,[],0.0,1224.7090000002208,144
+attention,ExpandBackward0,"[[2, 12, 136, 64]]",0.0,73.00999999968917,72
+attention,ViewBackward0,"[[24, 136, 136]]",0.0,122.83699999999953,36
+attention,aten::reshape,"[[24, 136, 136], []]",0.0,90.91899999983434,36
+attention,aten::view,"[[24, 136, 136], []]",0.0,116.67100000007486,36
+attention,ExpandBackward0,"[[2, 12, 136, 136]]",0.0,29.09299999983341,36
+attention,autograd::engine::evaluate_function: SoftmaxBackward0,[],0.0,535.8289999999542,36
+attention,SoftmaxBackward0,"[[2, 12, 136, 136]]",0.0,370.96699999998964,36
+attention,autograd::engine::evaluate_function: WhereBackward0,[],0.0,715.0789999999542,36
+attention,WhereBackward0,"[[2, 12, 136, 136]]",0.0,271.07400000013877,36
+attention,aten::scalar_tensor,"[[], [], [], [], []]",0.0,388.87900000026275,36
+attention,aten::to,"[[2, 12, 136, 136], [], [], [], []]",0.0,21.335999999850173,36
+attention,aten::resize_,"[[0], [], []]",0.0,297.15899999994144,36
+attention,autograd::engine::evaluate_function: DivBackward0,[],0.0,683.0610000001179,36
+attention,DivBackward0,"[[2, 12, 136, 136]]",0.0,317.21899999983725,36
+attention,UnsafeViewBackward0,"[[2, 12, 136, 136]]",0.0,176.34599999981583,36
+attention,aten::reshape,"[[2, 12, 136, 136], []]",0.0,221.09500000004482,36
+attention,aten::view,"[[2, 12, 136, 136], []]",0.0,250.00900000006368,36
+attention,BmmBackward0,"[[24, 136, 136]]",0.0,745.9970000004541,36
+attention,aten::transpose,"[[24, 64, 136], [], []]",0.0,333.50299999973504,36
+attention,aten::as_strided,"[[24, 64, 136], [], [], []]",0.0,63.09200000001874,36
+attention,UnsafeViewBackward0,"[[24, 64, 136]]",0.0,215.71599999954924,36
+attention,aten::reshape,"[[24, 64, 136], []]",0.0,101.25500000017928,36
+attention,aten::view,"[[24, 64, 136], []]",0.0,177.88999999995576,36
+attention,CloneBackward0,"[[2, 12, 64, 136]]",0.0,34.630000000295695,36
+attention,ExpandBackward0,"[[2, 12, 64, 136]]",0.0,39.08699999989767,36
+attention,TransposeBackward0,"[[2, 12, 64, 136]]",0.0,93.71099999983562,36
+attention,aten::transpose,"[[2, 12, 64, 136], [], []]",0.0,288.61900000003516,36
+attention,aten::as_strided,"[[2, 12, 64, 136], [], [], []]",0.0,94.2329999999638,36
+attention,TransposeBackward0,"[[2, 12, 136, 64]]",0.0,388.2700000002369,108
+attention,aten::transpose,"[[2, 12, 136, 64], [], []]",0.0,1028.3190000000322,108
+attention,aten::as_strided,"[[2, 12, 136, 64], [], [], []]",0.0,226.7439999999042,108
+attention,ViewBackward0,"[[2, 136, 12, 64]]",0.0,374.54800000031537,108
+attention,aten::reshape,"[[2, 136, 12, 64], []]",0.0,1486.5619999999617,108
+attention,aten::clone,"[[2, 136, 12, 64], []]",0.0,677.9350000001141,72
+attention,aten::empty_like,"[[2, 136, 12, 64], [], [], [], [], []]",0.0,562.5419999999431,72
+attention,aten::_unsafe_view,"[[2, 136, 12, 64], []]",0.0,251.1679999999178,72
+attention,aten::_reshape_alias,"[[2, 136, 12, 64], [], []]",0.0,213.99300000003132,36
+attention,autograd::engine::evaluate_function: SplitBackward0,[],0.0,611.9890000001469,36
+attention,SplitBackward0,"[[2, 136, 768], [2, 136, 768], [2, 136, 768]]",0.0,430.40400000012596,36
+attention,ViewBackward0,"[[2, 136, 2304]]",0.0,202.92699999996694,36
+attention,aten::reshape,"[[2, 136, 2304], []]",0.0,124.15199999994365,36
+attention,aten::view,"[[2, 136, 2304], []]",0.0,223.21600000008766,36
+attention,AddmmBackward0,"[[272, 2304]]",0.0,407.42699999993783,36
+attention,aten::t,"[[768, 2304]]",0.0,227.48599999994622,36
+attention,aten::transpose,"[[768, 2304], [], []]",0.0,325.0250000003434,36
+attention,aten::as_strided,"[[768, 2304], [], [], []]",0.0,150.72399999982736,36
+other,autograd::engine::evaluate_function: AddBackward0,[],0.0,28.325999999971827,3
+other,AddBackward0,"[[2, 136, 768]]",0.0,18.271999999982654,3
+other,autograd::engine::evaluate_function: CatBackward0,[],0.0,29.31099999989965,3
+other,CatBackward0,"[[2, 136, 768]]",0.0,27.630000000077416,3
+other,aten::narrow,"[[2, 136, 768], [], [], []]",0.0,53.11200000006647,6
+memory_projection,autograd::engine::evaluate_function: ViewBackward0,[],0.0,68.93700000012177,6
+memory_projection,ViewBackward0,"[[2, 8, 768]]",0.0,10.93099999993865,3
+memory_projection,aten::reshape,"[[2, 8, 768], []]",0.0,147.08900000003632,3
+memory_projection,aten::clone,"[[2, 8, 768], []]",0.0,24.218999999997322,3
+memory_projection,aten::empty_like,"[[2, 8, 768], [], [], [], [], []]",0.0,83.04500000011467,3
+memory_projection,aten::empty,"[[], [], [], [], [], []]",0.0,40.48299999992014,3
+memory_projection,cudaLaunchKernel,[],0.0,117.63199999999779,6
+memory_projection,aten::_unsafe_view,"[[2, 8, 768], []]",0.0,63.04199999997218,3
+memory_projection,autograd::engine::evaluate_function: AddmmBackward0,[],0.0,36.86799999997311,3
+memory_projection,AddmmBackward0,"[[16, 768]]",0.0,30.972000000008848,3
+memory_projection,aten::t,"[[768, 768]]",0.0,15.612999999968451,3
+memory_projection,aten::transpose,"[[768, 768], [], []]",0.0,11.349000000001979,3
+memory_projection,aten::as_strided,"[[768, 768], [], [], []]",0.0,5.503000000011525,3
+memory_projection,ViewBackward0,"[[16, 768]]",0.0,20.167000000044936,3
+memory_projection,aten::reshape,"[[16, 768], []]",0.0,13.891999999948894,3
+memory_projection,aten::view,"[[16, 768], []]",0.0,14.28700000004028,3
+other,autograd::engine::evaluate_function: torch::autograd::AccumulateGrad,[],0.0,20.1919999999227,3
+other,Buffer Flush,[],0.0,165.76700000005076,2
