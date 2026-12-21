@@ -5,6 +5,7 @@ import triton
 import triton.language as tl
 
 
+# GELU derivative
 @triton.jit
 def _gelu_new_grad(x):
     scale = 0.7978845608028654
@@ -22,9 +23,16 @@ def _gelu_new_grad(x):
 
 @triton.jit
 def _gelu_proj_backward(
-    dy, weight, u, du, rows,
-    width: tl.constexpr, hidden: tl.constexpr,
-    BLOCK_M: tl.constexpr, BLOCK_N: tl.constexpr, BLOCK_K: tl.constexpr,
+    dy,
+    weight,
+    u,
+    du,
+    rows,
+    width: tl.constexpr,
+    hidden: tl.constexpr,
+    BLOCK_M: tl.constexpr,
+    BLOCK_N: tl.constexpr,
+    BLOCK_K: tl.constexpr,
 ):
     m = tl.program_id(0) * BLOCK_M + tl.arange(0, BLOCK_M)
     n = tl.program_id(1) * BLOCK_N + tl.arange(0, BLOCK_N)
@@ -88,6 +96,7 @@ def gelu_proj_backward(
     du = torch.empty_like(u, memory_format=torch.contiguous_format)
     args = (dy.contiguous(), weight.contiguous(), u.contiguous(), du, rows, width, hidden)
     if autotune:
+
         def grid(meta):
             return triton.cdiv(rows, meta["BLOCK_M"]), triton.cdiv(hidden, meta["BLOCK_N"])
 
